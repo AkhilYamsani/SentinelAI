@@ -1,0 +1,52 @@
+{
+  "name": "DashboardAlert",
+  "type": "object",
+  "properties": {
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "sentiment_spike",
+        "escalation",
+        "performance",
+        "keyword_trend"
+      ],
+      "description": "Type of alert"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ],
+      "description": "Alert severity level"
+    },
+    "title": {
+      "type": "string",
+      "description": "Alert title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Alert message"
+    },
+    "dismissed_by": {
+      "type": "string",
+      "description": "Email of user who dismissed the alert"
+    },
+    "snoozed_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When snoozed alert should reappear"
+    },
+    "related_comment_id": {
+      "type": "string",
+      "description": "ID of related comment if applicable"
+    }
+  },
+  "required": [
+    "alert_type",
+    "severity",
+    "title",
+    "message"
+  ]
+}

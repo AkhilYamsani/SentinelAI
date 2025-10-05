@@ -1,0 +1,38 @@
+{
+  "name": "DashboardLayout",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who owns this layout"
+    },
+    "widget_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Order of dashboard widgets"
+    },
+    "hidden_widgets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of hidden widget IDs"
+    },
+    "chart_type": {
+      "type": "string",
+      "enum": [
+        "pie",
+        "bar",
+        "line",
+        "donut"
+      ],
+      "default": "pie",
+      "description": "Selected chart type"
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

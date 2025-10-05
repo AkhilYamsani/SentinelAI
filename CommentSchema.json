@@ -1,0 +1,89 @@
+{
+  "name": "Comment",
+  "type": "object",
+  "properties": {
+    "comment_text": {
+      "type": "string",
+      "description": "The customer's feedback text"
+    },
+    "user_alias": {
+      "type": "string",
+      "description": "Anonymous name or alias provided by the commenter"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Unaddressed",
+        "Resolved",
+        "Escalated"
+      ],
+      "default": "Unaddressed",
+      "description": "Current status of the comment"
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "neutral",
+        "negative"
+      ],
+      "description": "AI-detected sentiment of the comment"
+    },
+    "support_response": {
+      "type": "string",
+      "description": "AI-generated response from support team"
+    },
+    "response_time_seconds": {
+      "type": "number",
+      "description": "Time taken to respond in seconds"
+    },
+    "auto_responded": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this was automatically responded to"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email of the support agent assigned to this comment"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Product",
+        "Service",
+        "Billing",
+        "Technical",
+        "General"
+      ],
+      "default": "General",
+      "description": "Category of the feedback"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "default": "Medium",
+      "description": "Severity level of the issue"
+    },
+    "resolved_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the comment was resolved"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extracted keywords from the comment"
+    }
+  },
+  "required": [
+    "comment_text",
+    "user_alias"
+  ]
+}
